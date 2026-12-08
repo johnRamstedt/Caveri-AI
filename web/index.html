@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181c20">
+  <title>Caveri</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="page-width topbar-inner">
+      <h1 class="wordmark">Caveri</h1>
+      <span class="ollama-status" id="ollama-status" role="status">Tarkistetaan Ollamaa.</span>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <form class="composer" id="composer">
+      <label for="question">Kysymys</label>
+      <div class="search-bar">
+        <textarea id="question" maxlength="4000" rows="2" placeholder="Kirjoita kysymys tai hakusana" aria-describedby="mode-help"></textarea>
+        <button type="submit" class="send" id="send">Hae</button>
+      </div>
+      <p class="mode-help" id="mode-help">Aineistohaku toimii mallin valmistelun aikana.</p>
+      <progress id="ollama-progress" max="100" aria-label="Mallin ladattavan tiedoston edistyminen" hidden></progress>
+      <div class="ollama-tools" id="ollama-tools" hidden>
+        <button class="shortcut" id="retry-ollama" type="button">Tarkista yhteys uudelleen</button>
+        <a href="https://ollama.com/download/windows" target="_blank" rel="noreferrer">Ollaman lataussivu</a>
+      </div>
+    </form>
+
+    <div class="shortcuts" role="group" aria-label="Esimerkit">
+      <button type="button" class="shortcut" id="tes-prompt">Ylityö</button>
+      <button type="button" class="shortcut" id="stock-prompt">Varastosaldo</button>
+      <button type="button" class="shortcut" id="demo">Puutelistademo</button>
+    </div>
+
+    <details class="files-panel" id="files-panel" open>
+      <summary>Aineistot</summary>
+      <div class="file-list">
+        <div class="file-row">
+          <label for="tes-file" class="file-label"><span>TES ja liitteet<small id="tes-caption">Valitse PDF:t</small></span><b aria-hidden="true">+</b></label>
+          <input id="tes-file" type="file" accept=".pdf,application/pdf" multiple data-kind="tes">
+          <div class="picked" id="tes-picked"></div>
+        </div>
+        <div class="file-row">
+          <label for="ohje-file" class="file-label"><span>Työohje<small id="ohje-caption">Demo-ohje käytössä</small></span><b aria-hidden="true">+</b></label>
+          <input id="ohje-file" type="file" accept=".pdf,application/pdf" data-kind="ohje">
+          <div class="picked" id="ohje-picked"></div>
+        </div>
+        <div class="file-row">
+          <label for="varasto-file" class="file-label"><span>Varasto<small id="varasto-caption">Demovarasto käytössä</small></span><b aria-hidden="true">+</b></label>
+          <input id="varasto-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-kind="varasto">
+          <div class="picked" id="varasto-picked"></div>
+        </div>
+      </div>
+      <p class="file-error" id="file-error" role="status"></p>
+    </details>
+
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading">
+        <h2 id="results-title">Vastaukset</h2>
+        <button id="new" class="new-chat" type="button">Uusi keskustelu</button>
+      </div>
+      <div class="messages" id="messages" role="log" aria-label="Kysymykset ja vastaukset" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

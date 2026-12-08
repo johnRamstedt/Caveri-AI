@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+aineisto/
+*.log
+csb.txt
+DumpStack*
+Install.txt
+.vscode/
